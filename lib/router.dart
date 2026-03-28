@@ -1,9 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:go_router/go_router.dart';
-import 'package:stockify/view/screens/authentication/login.dart';
-import 'package:stockify/view/screens/buildings/add_building_page.dart';
-import 'package:stockify/view/screens/buildings/my_buildings_page.dart';
-import 'package:stockify/view/screens/splash_page.dart';
+import 'package:warehouse_pro/view/screens/authentication/login.dart';
+import 'package:warehouse_pro/view/screens/buildings/add_building/add_building_page.dart';
+import 'package:warehouse_pro/view/screens/buildings/my_buildings/my_buildings_page.dart';
+import 'package:warehouse_pro/view/screens/splash_page.dart';
+import 'package:warehouse_pro/view/screens/warehouses/add_warehouse_page.dart';
 
 class ScreenPaths {
   static const splash = '/';
@@ -20,7 +21,6 @@ class ScreenPaths {
 
 final appRouter = GoRouter(
   routes: [
-
     GoRoute(
       path: ScreenPaths.myBuildings,
       builder: (BuildContext context, GoRouterState state) {
@@ -61,7 +61,8 @@ final appRouter = GoRouter(
     GoRoute(
       path: ScreenPaths.addWarehouse,
       builder: (BuildContext context, GoRouterState state) {
-        return SplashPage();
+        final extraData = state.extra as Map<String, dynamic>?;
+        return AddWarehousePage(extraData: extraData);
       },
     ),
     GoRoute(

@@ -41,7 +41,7 @@ final class AppInitializerProvider
   }
 }
 
-String _$appInitializerHash() => r'0120c0b54cf33cd77ded04f83040bddec816f7b4';
+String _$appInitializerHash() => r'e52dbd8ae877d868f59f016071abfeb025de30dc';
 
 abstract class _$AppInitializer extends $Notifier<AppInitModel> {
   AppInitModel build();
